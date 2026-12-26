@@ -1,0 +1,516 @@
+/* =====================================================================
+   THE BIRTHDAY PREMIERE  -  stylebycidd
+   ===================================================================== */
+
+:root{
+  --bg:#07060a;
+  --gold:#ffc84a;
+  --accent:#ff3b3b;
+  --cream:#fff4d6;
+  --ink:#2b1500;
+  --c1:#3d040e;
+  --c2:#7a0c1f;
+  --c3:#b3182f;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+html,body{
+  height:100%;
+  background:var(--bg);
+  color:var(--cream);
+  overflow:hidden;
+  font-family:'Poppins',system-ui,sans-serif;
+  -webkit-user-select:none;user-select:none;
+  overscroll-behavior:none;
+  touch-action:manipulation;
+}
+
+#app{position:fixed;inset:0;overflow:hidden;z-index:1}
+
+/* ---------- scenes ---------- */
+.scene{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .9s ease,visibility 0s linear .9s;
+  overflow:hidden;
+}
+.scene.active{
+  opacity:1;visibility:visible;pointer-events:auto;
+  transition:opacity .9s ease,visibility 0s;
+}
+
+/* ---------- global overlays ---------- */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+.vignette{position:fixed;inset:0;z-index:45;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.72) 100%)}
+#grain{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none;
+  opacity:.1;mix-blend-mode:overlay;image-rendering:pixelated}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;z-index:70;pointer-events:none;transition:opacity .7s ease-out}
+#flash.on{opacity:.85;transition:opacity .04s}
+#sound{
+  position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:60;
+  width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,200,74,.45);
+  background:rgba(0,0,0,.45);color:#fff;font-size:18px;cursor:pointer;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+#sound:active{transform:scale(.9)}
+
+.shake{animation:shake .5s linear}
+@keyframes shake{
+  0%,100%{transform:translate(0,0)}
+  10%{transform:translate(-7px,4px) rotate(-.4deg)}
+  20%{transform:translate(6px,-5px) rotate(.4deg)}
+  30%{transform:translate(-5px,-3px)}
+  40%{transform:translate(5px,5px) rotate(-.3deg)}
+  50%{transform:translate(-4px,2px)}
+  60%{transform:translate(4px,-3px) rotate(.2deg)}
+  70%{transform:translate(-3px,3px)}
+  80%{transform:translate(2px,-2px)}
+  90%{transform:translate(-1px,1px)}
+}
+
+/* ---------- shared bits ---------- */
+.beam{
+  position:absolute;top:-8%;left:50%;width:46vw;height:118%;margin-left:-23vw;
+  background:linear-gradient(180deg,rgba(255,225,150,.38),rgba(255,225,150,0) 72%);
+  clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);
+  transform-origin:50% 0;filter:blur(12px);pointer-events:none;
+  animation:sweep 6s ease-in-out infinite alternate;
+}
+.beam.b1{--a:22deg}
+.beam.b2{--a:-30deg;animation-duration:7.5s;animation-delay:-2s;opacity:.7}
+@keyframes sweep{
+  from{transform:rotate(calc(var(--a) * -1))}
+  to{transform:rotate(var(--a))}
+}
+
+.btn{
+  font-family:'Bebas Neue',Impact,sans-serif;font-size:22px;letter-spacing:.14em;
+  color:var(--ink);
+  background:linear-gradient(180deg,#ffe58f,var(--gold) 55%,#ff9a2a);
+  border:0;border-radius:999px;padding:14px 34px;cursor:pointer;
+  box-shadow:0 6px 0 #a35a00,0 14px 28px rgba(255,170,40,.35);
+  opacity:0;pointer-events:none;transform:translateY(14px);
+  transition:opacity .6s,transform .6s,box-shadow .12s;
+}
+.btn.show{opacity:1;pointer-events:auto;transform:none;animation:btnPulse 2s ease-in-out infinite}
+.btn.show:active{transform:translateY(5px);box-shadow:0 1px 0 #a35a00,0 6px 14px rgba(255,170,40,.3);animation:none}
+@keyframes btnPulse{50%{box-shadow:0 6px 0 #a35a00,0 14px 42px rgba(255,200,74,.7)}}
+.bottom{position:absolute;bottom:calc(5vh + env(safe-area-inset-bottom))}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* =====================================================================
+   SCENE 1 : TICKET
+   ===================================================================== */
+#s-ticket{background:radial-gradient(ellipse at 50% 42%,#2b1222 0%,#0c070d 62%,#07060a 100%)}
+
+.presents{
+  font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.38em;font-size:15px;
+  color:var(--gold);text-align:center;margin-bottom:30px;position:relative;z-index:2;
+  opacity:0;animation:fadeUp 1.2s .3s forwards;
+}
+
+.ticket-wrap{position:relative;z-index:2;animation:popIn 1.1s .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes popIn{from{opacity:0;transform:scale(.3) rotate(-25deg)}to{opacity:1;transform:none}}
+
+.ticket{
+  --tw:min(90vw,440px);
+  position:relative;display:flex;width:var(--tw);height:calc(var(--tw) * .46);
+  cursor:grab;touch-action:none;
+  filter:drop-shadow(0 18px 30px rgba(255,170,40,.3));
+  animation:ticketFloat 4s ease-in-out infinite;
+}
+@keyframes ticketFloat{
+  0%,100%{transform:rotate(-4deg) translateY(0)}
+  50%{transform:rotate(-2.5deg) translateY(-9px)}
+}
+
+.ticket-main,.ticket-stub{
+  position:relative;overflow:hidden;color:var(--ink);
+  background:linear-gradient(135deg,#ffe58f 0%,#ffbf3c 45%,#ff9a2a 100%);
+}
+.ticket-main{
+  flex:1;border-radius:16px 0 0 16px;padding:14px 14px 12px 22px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  transition:transform .8s cubic-bezier(.5,0,.8,.4) .15s,opacity .8s .15s;
+  -webkit-mask:radial-gradient(circle 12px at 100% 0,#0000 11px,#000 12px),radial-gradient(circle 12px at 100% 100%,#0000 11px,#000 12px);
+  -webkit-mask-composite:source-in;
+  mask:radial-gradient(circle 12px at 100% 0,#0000 11px,#000 12px),radial-gradient(circle 12px at 100% 100%,#0000 11px,#000 12px);
+  mask-composite:intersect;
+}
+.ticket-main::before{
+  content:'';position:absolute;inset:7px 12px 7px 7px;border:1.5px dashed rgba(90,40,0,.4);border-radius:11px;pointer-events:none;
+}
+.ticket-main::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);
+  transform:translateX(-130%);animation:shimmer 3.4s 1.2s infinite;
+}
+@keyframes shimmer{0%{transform:translateX(-130%)}45%,100%{transform:translateX(130%)}}
+
+.ticket.torn .ticket-main{transform:translateY(34vh) rotate(-9deg);opacity:0}
+
+.ticket-stub{
+  width:24%;border-radius:0 16px 16px 0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  border-left:2px dashed rgba(90,40,0,.5);
+  transition:transform .5s cubic-bezier(.2,1.6,.4,1);
+  -webkit-mask:radial-gradient(circle 12px at 0 0,#0000 11px,#000 12px),radial-gradient(circle 12px at 0 100%,#0000 11px,#000 12px);
+  -webkit-mask-composite:source-in;
+  mask:radial-gradient(circle 12px at 0 0,#0000 11px,#000 12px),radial-gradient(circle 12px at 0 100%,#0000 11px,#000 12px);
+  mask-composite:intersect;
+}
+.stub-text{
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.25em;font-size:20px;
+}
+.stub-no{font-family:'Bebas Neue',Impact,sans-serif;font-size:16px;letter-spacing:.1em;color:#8a1030}
+
+.t-top{font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(9px,2.9vw,12px);letter-spacing:.2em;opacity:.8;white-space:nowrap}
+.t-title{font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(20px,6.4vw,30px);letter-spacing:.06em;line-height:1}
+.t-name{font-family:'Caveat',cursive;font-weight:700;font-size:clamp(36px,12vw,56px);line-height:.85;color:#8a1030}
+.t-meta{font-weight:600;font-size:10px;letter-spacing:.14em}
+
+.swipe{
+  position:relative;z-index:2;margin-top:44px;display:flex;align-items:center;gap:12px;
+  font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.32em;font-size:15px;color:var(--cream);
+  opacity:0;animation:fadeUp 1s 1.6s forwards;
+}
+.swipe i{font-style:normal;font-size:22px;color:var(--gold);animation:nudge 1.1s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}
+
+/* =====================================================================
+   SCENE 2 : THEATER + TRAILER
+   ===================================================================== */
+#s-theater{background:#000}
+.screen{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 45%,#1f1a26 0%,#060509 75%);
+}
+.leak{position:absolute;width:70vmax;height:70vmax;border-radius:50%;mix-blend-mode:screen;filter:blur(40px);opacity:0}
+.l1{background:radial-gradient(circle,rgba(255,140,40,.6),transparent 60%);left:-30vmax;top:-20vmax;animation:leak 5s infinite ease-in-out}
+.l2{background:radial-gradient(circle,rgba(255,60,120,.5),transparent 60%);right:-35vmax;bottom:-25vmax;animation:leak 7s 1s infinite ease-in-out}
+@keyframes leak{0%,100%{opacity:0}40%{opacity:.55}55%{opacity:.15}70%{opacity:.5}}
+
+.card{
+  position:relative;z-index:2;text-align:center;padding:0 22px;
+  font-family:'Bebas Neue',Impact,sans-serif;text-transform:uppercase;
+  letter-spacing:.07em;line-height:1.02;color:var(--cream);
+  font-size:clamp(30px,9.5vw,58px);
+  text-shadow:0 0 24px rgba(255,255,255,.25);
+  opacity:0;
+}
+.card.show{animation:slam .7s cubic-bezier(.2,.9,.2,1) forwards}
+.card.out{animation:cardOut .45s ease forwards}
+.card .big{
+  display:block;font-size:clamp(54px,19vw,120px);color:var(--gold);letter-spacing:.04em;
+  text-shadow:0 0 30px var(--gold),0 6px 0 rgba(0,0,0,.45);
+}
+.card em{
+  display:block;margin-top:16px;text-transform:none;
+  font-family:'Caveat',cursive;font-style:normal;font-size:clamp(22px,6.4vw,32px);letter-spacing:.02em;color:var(--cream);opacity:.92;
+}
+@keyframes slam{
+  0%{opacity:0;transform:scale(2.6);filter:blur(14px)}
+  60%{opacity:1;transform:scale(.96);filter:blur(0)}
+  100%{opacity:1;transform:scale(1);filter:blur(0)}
+}
+@keyframes cardOut{to{opacity:0;transform:scale(1.08);filter:blur(8px)}}
+
+#s-theater .beam{z-index:4}
+
+.curtain{
+  position:absolute;top:0;bottom:0;width:50.6%;z-index:5;overflow:hidden;
+  box-shadow:0 0 40px rgba(0,0,0,.85);
+  transition:transform 2.7s cubic-bezier(.65,0,.25,1);
+}
+.curtain::before{
+  content:'';position:absolute;inset:0 -12px;
+  background:repeating-linear-gradient(90deg,var(--c1) 0,var(--c2) 12px,var(--c3) 22px,var(--c2) 32px,var(--c1) 44px);
+  transform-origin:50% 0;animation:sway 4.5s ease-in-out infinite alternate;
+}
+.curtain::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.6),transparent 26%,transparent 68%,rgba(0,0,0,.7));
+}
+.curtain.left{left:0}
+.curtain.right{right:0}
+#s-theater.open .curtain.left{transform:translateX(-104%)}
+#s-theater.open .curtain.right{transform:translateX(104%)}
+@keyframes sway{from{transform:skewX(-1.3deg)}to{transform:skewX(1.3deg)}}
+
+.valance{
+  position:absolute;top:0;left:0;right:0;height:9vh;z-index:6;
+  background:linear-gradient(180deg,var(--c1),var(--c3));
+  border-bottom:4px solid var(--gold);box-shadow:0 8px 20px rgba(0,0,0,.6);
+}
+.valance::after{
+  content:'';position:absolute;left:0;right:0;top:100%;height:18px;
+  background:radial-gradient(circle at 50% 0,var(--c3) 15px,transparent 16px) 0 0/32px 18px repeat-x;
+  filter:drop-shadow(0 3px 0 var(--gold));
+}
+
+.skip{
+  position:absolute;left:12px;top:calc(14px + env(safe-area-inset-top));z-index:8;
+  font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.2em;font-size:14px;color:var(--cream);
+  background:rgba(0,0,0,.45);border:1px solid rgba(255,244,214,.35);border-radius:999px;padding:7px 14px;cursor:pointer;
+}
+
+/* =====================================================================
+   SCENE 3 : CAKE
+   ===================================================================== */
+#s-cake{background:radial-gradient(ellipse at 50% 55%,#3b1231 0%,#13060f 58%,#07060a 100%)}
+
+.rays{
+  position:absolute;left:50%;top:48%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;
+  background:repeating-conic-gradient(from 0deg,rgba(255,200,74,.12) 0 8deg,transparent 8deg 20deg);
+  -webkit-mask:radial-gradient(circle,#000 0,transparent 42%);
+  mask:radial-gradient(circle,#000 0,transparent 42%);
+  animation:spin 45s linear infinite;opacity:0;transition:opacity 1.5s;
+}
+.scene.active .rays{opacity:1}
+
+.cake-wrap{
+  position:relative;width:min(78vw,340px);cursor:pointer;
+  opacity:0;transform:translateY(60vh) scale(.7);
+  filter:drop-shadow(0 20px 36px rgba(255,120,170,.3));
+}
+#s-cake.cake-on .cake-wrap{animation:hero 1.7s cubic-bezier(.2,1.25,.4,1) forwards,bob 3.8s 1.7s ease-in-out infinite}
+@keyframes hero{
+  from{opacity:0;transform:translateY(60vh) scale(.7)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+#cake{width:100%;height:auto;display:block;overflow:visible}
+
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .2s infinite alternate ease-in-out}
+@keyframes flicker{
+  from{transform:scale(1,1) rotate(-3deg)}
+  to{transform:scale(.9,1.12) rotate(3deg)}
+}
+.blown .flame{animation:none;transform:scale(0);transition:transform .25s ease-in}
+.glow{transition:opacity .4s;animation:glowPulse 1.4s ease-in-out infinite alternate}
+@keyframes glowPulse{from{opacity:.75}to{opacity:1}}
+.blown .glow{opacity:0;animation:none}
+.smoke{opacity:0;transform-box:fill-box;transform-origin:center}
+.blown .smoke{animation:smoke 2.4s ease-out forwards}
+@keyframes smoke{
+  0%{opacity:.85;transform:translateY(0) scale(.5)}
+  100%{opacity:0;transform:translateY(-70px) scale(2.4)}
+}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+
+.cake-hint{
+  font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.26em;font-size:15px;color:var(--cream);
+  margin-top:28px;text-align:center;padding:0 20px;opacity:0;transition:opacity .8s;
+}
+.cake-hint.show{opacity:.9;animation:hintPulse 1.6s ease-in-out infinite}
+@keyframes hintPulse{50%{opacity:.35}}
+
+.hb{
+  position:absolute;top:calc(10vh + env(safe-area-inset-top));left:0;right:0;text-align:center;
+  opacity:0;transform:scale(.6);pointer-events:none;
+}
+.hb span{
+  display:block;font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(30px,9vw,52px);letter-spacing:.18em;color:var(--cream);
+}
+.hb b{
+  display:block;font-family:'Caveat',cursive;font-weight:700;font-size:clamp(52px,17vw,96px);line-height:.95;color:var(--gold);
+  text-shadow:0 0 28px rgba(255,200,74,.7);
+}
+.hb.show{animation:hbIn 1.2s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes hbIn{to{opacity:1;transform:scale(1)}}
+
+/* =====================================================================
+   SCENE 4 : THE PHOTO
+   ===================================================================== */
+#s-photo{
+  background:radial-gradient(ellipse at 50% 45%,#34142b 0%,#12060f 60%,#07060a 100%);
+  padding-bottom:calc(64px + env(safe-area-inset-bottom));
+}
+
+.ph-top{
+  position:relative;z-index:3;text-align:center;margin-bottom:16px;
+  opacity:0;animation:fadeUp 1s .3s forwards;
+}
+.ph-top small{
+  display:block;font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.42em;font-size:14px;color:var(--gold);margin-bottom:2px;
+}
+.ph-top h2{
+  font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:clamp(46px,15vw,84px);
+  letter-spacing:.08em;line-height:1;color:var(--cream);
+  text-shadow:0 0 26px rgba(255,200,74,.55);word-break:break-word;
+}
+
+.drop{position:relative;z-index:3;animation:photoDrop 1.5s .4s cubic-bezier(.2,1.2,.35,1) both}
+@keyframes photoDrop{
+  from{opacity:0;transform:translateY(-90vh) rotate(-14deg)}
+  to{opacity:1;transform:none}
+}
+.float{animation:photoFloat 5s 2s ease-in-out infinite}
+@keyframes photoFloat{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-10px) rotate(1.6deg)}
+}
+
+.pframe{
+  --w:clamp(190px,min(66vw,calc((100vh - 300px) * .8)),300px);
+  position:relative;width:var(--w);background:#fff8ea;padding:12px 12px 0;border-radius:6px;
+  box-shadow:0 22px 44px rgba(0,0,0,.55),0 0 60px rgba(255,200,74,.35);
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .2s ease-out;cursor:pointer;
+}
+.pframe::before,.pframe::after{
+  content:'';position:absolute;top:-10px;width:64px;height:24px;z-index:3;
+  background-color:rgba(255,160,196,.8);
+  background-image:repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.3) 6px 8px);
+  box-shadow:0 2px 6px rgba(0,0,0,.25);
+}
+.pframe::before{left:-18px;transform:rotate(-38deg)}
+.pframe::after{right:-18px;transform:rotate(38deg);background-color:rgba(255,224,138,.85)}
+.pframe.pop{animation:pframePop .55s ease}
+@keyframes pframePop{
+  0%{transform:perspective(900px) scale(1)}
+  35%{transform:perspective(900px) scale(1.07) rotate(-2deg)}
+  70%{transform:perspective(900px) scale(.98) rotate(1.5deg)}
+  100%{transform:perspective(900px) scale(1)}
+}
+
+.pimg{
+  position:relative;aspect-ratio:4/5;background:#1a0f16;overflow:hidden;border-radius:2px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);
+}
+.pimg img{
+  display:none;width:100%;height:100%;object-fit:cover;pointer-events:none;
+  animation:develop 3.6s 1.4s ease-out both,kenburns 14s 5s ease-in-out infinite alternate;
+}
+@keyframes develop{
+  0%{filter:brightness(0) saturate(0) blur(10px)}
+  35%{filter:brightness(.5) sepia(1) blur(5px)}
+  100%{filter:none}
+}
+@keyframes kenburns{
+  from{transform:scale(1.02)}
+  to{transform:scale(1.12) translate(-1.5%,-1%)}
+}
+.ph-fallback{
+  width:100%;height:100%;display:grid;place-items:center;font-size:84px;
+  background:linear-gradient(135deg,#ff9ec4,#ffe08a);
+}
+.shine{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);
+  transform:translateX(-130%);animation:shimmer 4s 3s infinite;
+}
+.pcap{
+  font-family:'Caveat',cursive;font-weight:700;font-size:clamp(24px,7vw,32px);text-align:center;
+  color:#6d2a45;padding:8px 6px 12px;line-height:1.1;min-height:1.2em;
+}
+
+/* =====================================================================
+   SCENE 5 : THE LETTER
+   ===================================================================== */
+#s-letter{
+  background:radial-gradient(ellipse at 50% 100%,#3a1228 0%,#0d060c 72%);
+  justify-content:flex-start;
+}
+.letter-head{
+  position:relative;z-index:3;flex:0 0 auto;text-align:center;
+  padding-top:calc(5vh + env(safe-area-inset-top));transition:opacity .8s;
+  opacity:0;animation:fadeUp 1s .2s forwards;
+}
+.letter-head small{
+  display:block;font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.42em;font-size:14px;color:var(--gold);
+}
+.letter-head h2{
+  font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:clamp(40px,13vw,68px);
+  letter-spacing:.08em;line-height:1.05;color:var(--cream);text-shadow:0 0 24px rgba(255,200,74,.5);
+}
+
+.letter-scroll{
+  position:relative;z-index:3;flex:1 1 auto;min-height:0;width:100%;
+  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;touch-action:pan-y;transition:opacity .8s;
+  padding:22px 18px calc(9vh + env(safe-area-inset-bottom));
+}
+.letter-scroll::-webkit-scrollbar{display:none}
+
+.paper{
+  position:relative;max-width:460px;margin:0 auto;padding:32px 24px 34px;color:#3a2410;
+  background-color:#fff6e0;
+  background-image:repeating-linear-gradient(180deg,transparent 0 33px,rgba(200,150,90,.2) 33px 34px);
+  background-position:0 26px;
+  border-radius:6px;box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 50px rgba(255,200,74,.18);
+  transform-origin:50% 0;animation:unfold 1.4s .5s cubic-bezier(.2,1.1,.3,1) both;
+  cursor:pointer;
+}
+.paper::before{
+  content:'';position:absolute;top:-13px;left:50%;width:96px;height:26px;margin-left:-48px;
+  background-color:rgba(255,160,196,.85);transform:rotate(-2deg);box-shadow:0 2px 6px rgba(0,0,0,.25);
+  background-image:repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.3) 6px 8px);
+}
+@keyframes unfold{
+  from{opacity:0;transform:translateY(60px) scaleY(.15) rotate(-3deg)}
+  to{opacity:1;transform:none}
+}
+
+.para{
+  font-family:'Caveat',cursive;font-weight:600;font-size:clamp(25px,7.2vw,31px);
+  line-height:34px;margin-bottom:26px;
+}
+.w{
+  display:inline-block;opacity:0;transform:translateY(10px) scale(.9);filter:blur(5px);
+  transition:opacity .6s ease,transform .6s cubic-bezier(.2,1.4,.4,1),filter .6s ease;
+  transition-delay:calc(var(--i) * 45ms);
+}
+.para.in .w{opacity:1;transform:none;filter:none}
+.paper.all .w{transition-delay:0s !important;transition-duration:.3s}
+
+.sign{
+  margin-top:6px;text-align:right;font-family:'Caveat',cursive;
+  opacity:0;transform:translateY(10px);transition:opacity .9s,transform .9s;
+}
+.sign.in{opacity:1;transform:none}
+.sign span{display:block;font-size:25px;color:#8a4a30}
+.sign b{display:block;font-size:46px;line-height:1;color:var(--c3);font-weight:700}
+.paper .btn{display:block;margin:30px auto 0}
+
+#s-letter.done .letter-head,#s-letter.done .letter-scroll{animation:none;opacity:0;pointer-events:none}
+
+.wish-end{
+  position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  text-align:center;padding:0 24px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.2s 1.2s;
+}
+.wish-end.show{opacity:1;visibility:visible;pointer-events:auto}
+.we-title{
+  font-family:'Caveat',cursive;font-weight:700;font-size:clamp(44px,13vw,72px);line-height:1;color:var(--gold);
+  text-shadow:0 0 28px rgba(255,200,74,.65);
+}
+.we-sub{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.2em;font-size:20px;margin-bottom:12px}
+.brand{margin-top:22px;font-size:12px;letter-spacing:.18em;opacity:.55}
+
+.floaty{
+  position:absolute;bottom:-12vh;z-index:4;pointer-events:none;
+  animation:rise 8s linear forwards;
+}
+@keyframes rise{
+  0%{transform:translateY(0) rotate(-8deg)}
+  50%{transform:translateY(-62vh) translateX(18px) rotate(8deg)}
+  100%{transform:translateY(-135vh) translateX(-10px) rotate(-6deg)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .shake{animation:none}
+  .beam,.rays,.float,.pimg img{animation:none}
+}
+@media (max-height:620px){
+  .cake-wrap{width:min(60vw,260px)}
+  .swipe{margin-top:26px}
+  .ph-top h2{font-size:42px}
+}

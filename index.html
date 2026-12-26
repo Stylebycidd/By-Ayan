@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#07060a">
+<title>The Birthday Premiere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============ SCENE 1 : GOLDEN TICKET ============ -->
+  <section class="scene" id="s-ticket">
+    <div class="beam b1"></div>
+    <div class="beam b2"></div>
+    <p class="presents" id="presents"></p>
+    <div class="ticket-wrap">
+      <div class="ticket" id="ticket">
+        <div class="ticket-main">
+          <div class="t-top">ADMIT ONE &nbsp;&#183;&nbsp; VIP &nbsp;&#183;&nbsp; FRONT ROW</div>
+          <div class="t-title" id="tTitle"></div>
+          <div class="t-name" id="tName"></div>
+          <div class="t-meta" id="tMeta"></div>
+        </div>
+        <div class="ticket-stub" id="stub">
+          <span class="stub-text">ADMIT ONE</span>
+          <b class="stub-no" id="tNo"></b>
+        </div>
+      </div>
+    </div>
+    <div class="swipe"><span>SWIPE TO TEAR</span><i>&#8594;</i></div>
+  </section>
+
+  <!-- ============ SCENE 2 : THEATER + TRAILER ============ -->
+  <section class="scene" id="s-theater">
+    <div class="screen">
+      <div class="leak l1"></div>
+      <div class="leak l2"></div>
+      <div class="card" id="card"></div>
+    </div>
+    <div class="beam b1"></div>
+    <div class="beam b2"></div>
+    <div class="curtain left"></div>
+    <div class="curtain right"></div>
+    <div class="valance"></div>
+    <button class="skip" id="skip">SKIP &#9656;&#9656;</button>
+  </section>
+
+  <!-- ============ SCENE 3 : CAKE ============ -->
+  <section class="scene" id="s-cake">
+    <div class="rays"></div>
+    <div class="hb" id="hb"><span>HAPPY BIRTHDAY</span><b id="hbName"></b></div>
+
+    <div class="cake-wrap" id="cakeWrap">
+      <svg id="cake" viewBox="0 0 320 340" xmlns="http://www.w3.org/2000/svg" aria-label="Birthday cake">
+        <defs>
+          <radialGradient id="gl" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#ffd37a" stop-opacity=".85"/>
+            <stop offset="1" stop-color="#ffd37a" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#ff7a18"/>
+            <stop offset=".6" stop-color="#ffc83d"/>
+            <stop offset="1" stop-color="#fff6c2"/>
+          </linearGradient>
+        </defs>
+
+        <ellipse class="glow" cx="160" cy="70" rx="115" ry="85" fill="url(#gl)"/>
+
+        <!-- plate -->
+        <ellipse cx="160" cy="310" rx="142" ry="20" fill="#000" opacity=".35"/>
+        <ellipse cx="160" cy="298" rx="138" ry="20" fill="#f2e6ff"/>
+        <ellipse cx="160" cy="294" rx="120" ry="14" fill="#ffffff"/>
+
+        <!-- bottom tier -->
+        <rect x="50" y="215" width="220" height="82" rx="18" fill="#ff9ec4"/>
+        <path d="M50 228 Q50 215 68 215 H252 Q270 215 270 228 V232 q-11 20 -22 0 q-11 20 -22 0 q-11 20 -22 0 q-11 20 -22 0 q-11 20 -22 0 q-11 20 -22 0 q-11 20 -22 0 q-11 20 -22 0 q-11 20 -22 0 q-11 20 -22 0 Z" fill="#fff7ef"/>
+        <g fill="#ffe08a"><rect x="66" y="262" width="9" height="3.5" rx="1.7" transform="rotate(25 70 264)"/><rect x="236" y="258" width="9" height="3.5" rx="1.7" transform="rotate(-30 240 260)"/><rect x="86" y="284" width="9" height="3.5" rx="1.7" transform="rotate(-20 90 286)"/><rect x="226" y="282" width="9" height="3.5" rx="1.7" transform="rotate(35 230 284)"/></g>
+        <g fill="#7de3ff"><rect x="76" y="244" width="9" height="3.5" rx="1.7" transform="rotate(-35 80 246)"/><rect x="214" y="246" width="9" height="3.5" rx="1.7" transform="rotate(20 218 248)"/><rect x="104" y="288" width="9" height="3.5" rx="1.7" transform="rotate(30 108 290)"/><rect x="190" y="288" width="9" height="3.5" rx="1.7" transform="rotate(-25 194 290)"/></g>
+        <g fill="#fff"><rect x="58" y="278" width="9" height="3.5" rx="1.7" transform="rotate(-15 62 280)"/><rect x="246" y="274" width="9" height="3.5" rx="1.7" transform="rotate(15 250 276)"/></g>
+        <!-- kawaii face -->
+        <g class="eye"><ellipse cx="122" cy="268" rx="6" ry="7" fill="#3b1020"/><circle cx="120" cy="265" r="2.2" fill="#fff"/></g>
+        <g class="eye"><ellipse cx="198" cy="268" rx="6" ry="7" fill="#3b1020"/><circle cx="196" cy="265" r="2.2" fill="#fff"/></g>
+        <ellipse cx="100" cy="281" rx="10" ry="6" fill="#ff4f7a" opacity=".55"/>
+        <ellipse cx="220" cy="281" rx="10" ry="6" fill="#ff4f7a" opacity=".55"/>
+        <path d="M148 277 Q160 292 172 277" fill="none" stroke="#3b1020" stroke-width="3.5" stroke-linecap="round"/>
+
+        <!-- middle tier -->
+        <rect x="80" y="150" width="160" height="68" rx="16" fill="#ffe08a"/>
+        <path d="M80 163 Q80 150 96 150 H224 Q240 150 240 163 V167 q-10 18 -20 0 q-10 18 -20 0 q-10 18 -20 0 q-10 18 -20 0 q-10 18 -20 0 q-10 18 -20 0 q-10 18 -20 0 q-10 18 -20 0 Z" fill="#fff7ef"/>
+        <g fill="#ff7ca3"><circle cx="100" cy="196" r="4"/><circle cx="120" cy="204" r="4"/><circle cx="140" cy="196" r="4"/><circle cx="160" cy="204" r="4"/><circle cx="180" cy="196" r="4"/><circle cx="200" cy="204" r="4"/><circle cx="220" cy="196" r="4"/></g>
+
+        <!-- top tier -->
+        <rect x="105" y="96" width="110" height="56" rx="14" fill="#ff7ca3"/>
+        <path d="M105 109 Q105 96 119 96 H201 Q215 96 215 109 V113 q-5.5 14 -11 0 q-5.5 14 -11 0 q-5.5 14 -11 0 q-5.5 14 -11 0 q-5.5 14 -11 0 q-5.5 14 -11 0 q-5.5 14 -11 0 q-5.5 14 -11 0 q-5.5 14 -11 0 q-5.5 14 -11 0 Z" fill="#fff7ef"/>
+        <g fill="#ffd0e0"><circle cx="128" cy="136" r="3"/><circle cx="160" cy="140" r="3"/><circle cx="192" cy="136" r="3"/></g>
+
+        <!-- cherries -->
+        <path d="M112 92 q-2 -10 6 -14" stroke="#3a8a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="112" cy="95" r="7.5" fill="#ff2d55"/><circle cx="110" cy="92" r="2" fill="#fff" opacity=".8"/>
+        <path d="M208 92 q2 -10 -6 -14" stroke="#3a8a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="208" cy="95" r="7.5" fill="#ff2d55"/><circle cx="206" cy="92" r="2" fill="#fff" opacity=".8"/>
+
+        <!-- candles -->
+        <g>
+          <rect x="119.5" y="62" width="9" height="36" rx="3" fill="#7de3ff"/>
+          <rect x="137.5" y="62" width="9" height="36" rx="3" fill="#ff9ec4"/>
+          <rect x="155.5" y="62" width="9" height="36" rx="3" fill="#ffe08a"/>
+          <rect x="173.5" y="62" width="9" height="36" rx="3" fill="#b98cff"/>
+          <rect x="191.5" y="62" width="9" height="36" rx="3" fill="#9dffb0"/>
+          <g fill="#fff" opacity=".55"><rect x="121" y="70" width="3" height="22" rx="1.5"/><rect x="139" y="70" width="3" height="22" rx="1.5"/><rect x="157" y="70" width="3" height="22" rx="1.5"/><rect x="175" y="70" width="3" height="22" rx="1.5"/><rect x="193" y="70" width="3" height="22" rx="1.5"/></g>
+          <g fill="#3b1020"><rect x="123" y="56" width="2" height="7"/><rect x="141" y="56" width="2" height="7"/><rect x="159" y="56" width="2" height="7"/><rect x="177" y="56" width="2" height="7"/><rect x="195" y="56" width="2" height="7"/></g>
+        </g>
+
+        <!-- flames -->
+        <g transform="translate(124 56)"><g class="flame" style="animation-delay:.00s"><path d="M0 0 C-6 -8 -4 -17 0 -25 C4 -17 6 -8 0 0Z" fill="url(#fl)"/><ellipse cx="0" cy="-6" rx="2" ry="4" fill="#fff" opacity=".8"/></g></g>
+        <g transform="translate(142 56)"><g class="flame" style="animation-delay:.06s"><path d="M0 0 C-6 -8 -4 -17 0 -25 C4 -17 6 -8 0 0Z" fill="url(#fl)"/><ellipse cx="0" cy="-6" rx="2" ry="4" fill="#fff" opacity=".8"/></g></g>
+        <g transform="translate(160 56)"><g class="flame" style="animation-delay:.11s"><path d="M0 0 C-6 -8 -4 -17 0 -25 C4 -17 6 -8 0 0Z" fill="url(#fl)"/><ellipse cx="0" cy="-6" rx="2" ry="4" fill="#fff" opacity=".8"/></g></g>
+        <g transform="translate(178 56)"><g class="flame" style="animation-delay:.03s"><path d="M0 0 C-6 -8 -4 -17 0 -25 C4 -17 6 -8 0 0Z" fill="url(#fl)"/><ellipse cx="0" cy="-6" rx="2" ry="4" fill="#fff" opacity=".8"/></g></g>
+        <g transform="translate(196 56)"><g class="flame" style="animation-delay:.09s"><path d="M0 0 C-6 -8 -4 -17 0 -25 C4 -17 6 -8 0 0Z" fill="url(#fl)"/><ellipse cx="0" cy="-6" rx="2" ry="4" fill="#fff" opacity=".8"/></g></g>
+
+        <!-- smoke puffs (appear when candles go out) -->
+        <g fill="#cfc6dd">
+          <circle class="smoke" cx="124" cy="48" r="5" style="animation-delay:0s"/>
+          <circle class="smoke" cx="142" cy="48" r="5" style="animation-delay:.08s"/>
+          <circle class="smoke" cx="160" cy="48" r="5" style="animation-delay:.16s"/>
+          <circle class="smoke" cx="178" cy="48" r="5" style="animation-delay:.05s"/>
+          <circle class="smoke" cx="196" cy="48" r="5" style="animation-delay:.12s"/>
+        </g>
+      </svg>
+    </div>
+
+    <p class="cake-hint" id="cakeHint">TAP THE CAKE TO BLOW OUT THE CANDLES</p>
+    <button class="btn bottom" id="cakeNext">CONTINUE &#9656;</button>
+  </section>
+
+  <!-- ============ SCENE 4 : THE PHOTO ============ -->
+  <section class="scene" id="s-photo">
+    <div class="rays"></div>
+    <div class="beam b1"></div>
+    <div class="beam b2"></div>
+    <div class="ph-top"><small>&#9733; TONIGHT'S STAR &#9733;</small><h2 id="phName"></h2></div>
+    <div class="drop">
+      <div class="float">
+        <div class="pframe" id="pframe">
+          <div class="pimg">
+            <div class="ph-fallback" id="phFallback">&#127874;</div>
+            <img id="photo" alt="" draggable="false">
+            <div class="shine"></div>
+          </div>
+          <div class="pcap" id="pcap"></div>
+        </div>
+      </div>
+    </div>
+    <button class="btn bottom" id="photoNext">READ MY LETTER &#9656;</button>
+  </section>
+
+  <!-- ============ SCENE 5 : THE LETTER + WISH ============ -->
+  <section class="scene" id="s-letter">
+    <div class="letter-head"><small>A LETTER FOR</small><h2 id="lName"></h2></div>
+    <div class="letter-scroll" id="letterScroll">
+      <div class="paper" id="paper">
+        <div id="paras"></div>
+        <div class="sign" id="sign"></div>
+        <button class="btn" id="wishBtn">&#10024; MAKE A WISH</button>
+      </div>
+    </div>
+    <div class="wish-end" id="wishEnd">
+      <div class="we-title">Your wish is on its way &#10024;</div>
+      <div class="we-sub">Happy birthday, <span id="weName"></span>!</div>
+      <button class="btn show" id="replay">&#8634; WATCH AGAIN</button>
+      <div class="brand" id="brand"></div>
+    </div>
+  </section>
+
+</div>
+
+<canvas id="fx"></canvas>
+<div class="vignette"></div>
+<canvas id="grain"></canvas>
+<div id="flash"></div>
+<button id="sound" aria-label="Toggle sound">&#128266;</button>
+
+<script src="script.js"></script>
+</body>
+</html>
