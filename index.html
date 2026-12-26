@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday! ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Audio (Replace 'song.mp3' with your audio filename) -->
+  <audio id="birthdayAudio" src="song.mp3" loop preload="auto"></audio>
+
+  <!-- Confetti Canvas (Active on Page 2) -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Floating Decorative Blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <!-- PAGE 1: Entrance Page -->
+  <section id="page1" class="page active">
+    <div class="card glass">
+      <div class="emoji-badge">🎀</div>
+      <h1 class="script-title">Happy Birthday!</h1>
+      <p class="subtitle">
+        A little surprise made just for you. Tap below to open your birthday wish.
+      </p>
+      <button id="openBtn" class="btn-primary">Open Surprise ✨</button>
+    </div>
+  </section>
+
+  <!-- PAGE 2: Photo & Confetti Page (Audio Plays Here) -->
+  <section id="page2" class="page">
+    <div class="card glass wide">
+      <h2 class="script-title small">Happy Birthday, Bestie! 🎂</h2>
+      
+      <div class="photo-frame">
+        <!-- Replace 'photo.jpg' with your image filename -->
+        <img src="photo.jpg" alt="Birthday Girl" id="birthdayPhoto" />
+        <span class="sparkle s1">✨</span>
+        <span class="sparkle s2">💖</span>
+      </div>
+
+      <p class="caption">Wishing you endless smiles, laughter, and magic today!</p>
+
+      <div class="btn-row">
+        <button id="toPage3Btn" class="btn-primary">Read My Message 💌</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: Heartfelt Message Page (Audio Stops Here) -->
+  <section id="page3" class="page">
+    <div class="card glass wide">
+      <div class="emoji-badge">🌸</div>
+      <h2 class="script-title small">For Your Brightest Year Yet</h2>
+      
+      <div class="message-box">
+        <p>
+          Happy Birthday! As you step into a brand new chapter, I just want to wish you
+          all the happiness, peace, and success your heart can hold. You truly deserve
+          every good thing coming your way.
+        </p>
+        <p>
+          May this year bring you closer to your biggest dreams, fill your days with
+          unforgettable memories, and give you countless reasons to smile. No matter
+          where life takes us, know that I’m always cheering for you and staying right
+          here by your side.
+        </p>
+        <p class="signature">Keep shining always ✨</p>
+      </div>
+
+      <div class="btn-row">
+        <button id="replayBtn" class="btn-secondary">↺ Replay Surprise</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
